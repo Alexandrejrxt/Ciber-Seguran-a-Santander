@@ -1,2 +1,123 @@
 # Ciber-Seguran-a-Santander
 curso ciber segurança santander
+# PROJETO PRÁTICO: SIMULAÇÃO DE ATAQUES DE FORÇA BRUTA E MEDIDAS DE PREVENÇÃO
+
+**Ferramentas:** Kali Linux, Medusa, Metasploitable 2, DVWA e VirtualBox.
+
+## 1. INTRODUÇÃO
+
+A segurança da informação é fundamental para proteger sistemas, redes e dados contra acessos não autorizados.
+
+Este projeto tem como objetivo estudar o funcionamento dos ataques de força bruta e password spraying, utilizando um ambiente controlado de laboratório.
+
+Serão utilizadas ferramentas de segurança disponíveis no Kali Linux, especialmente o Medusa, além de ambientes propositalmente vulneráveis, como Metasploitable 2 e DVWA.
+
+## 2. OBJETIVOS
+
+### 2.1 Objetivo geral
+
+Compreender o funcionamento de ataques relacionados à autenticação e identificar mecanismos de proteção capazes de reduzir os riscos de acesso não autorizado.
+
+### 2.2 Objetivos específicos
+
+- Configurar um laboratório de segurança utilizando máquinas virtuais.
+- Conhecer a ferramenta Medusa e suas funcionalidades.
+- Estudar vulnerabilidades relacionadas à autenticação FTP.
+- Analisar a segurança de formulários de autenticação web.
+- Compreender os riscos associados ao password spraying em serviços SMB.
+- Identificar mecanismos de prevenção e mitigação.
+- Documentar os procedimentos e resultados obtidos.
+
+## 3. AMBIENTE UTILIZADO
+
+O laboratório será composto pelos seguintes componentes:
+
+- Kali Linux: sistema operacional utilizado para os testes.
+- Metasploitable 2: máquina virtual com serviços propositalmente vulneráveis.
+- DVWA: aplicação web desenvolvida para estudos de segurança.
+- VirtualBox: plataforma responsável pela execução das máquinas virtuais.
+
+A comunicação entre as máquinas será realizada por meio de uma rede isolada do ambiente externo.
+
+## 4. FERRAMENTAS UTILIZADAS
+
+### 4.1 Kali Linux
+
+Distribuição Linux voltada para auditoria de segurança, testes de invasão e análise de vulnerabilidades.
+
+### 4.2 Medusa
+
+Ferramenta utilizada para auditoria de autenticação em diferentes serviços de rede. Permite avaliar a resistência dos mecanismos de autenticação diante de tentativas repetidas de acesso.
+
+### 4.3 Metasploitable 2
+
+Ambiente Linux intencionalmente vulnerável, desenvolvido para fins educacionais e treinamento em segurança da informação.
+
+### 4.4 DVWA
+
+Aplicação web vulnerável utilizada para estudar falhas comuns de segurança em aplicações web.
+
+## 5. DESENVOLVIMENTO DOS TESTES
+
+### 5.1 Configuração do laboratório
+
+Após baixar e instalar o virtualbox, irei instalar e configurar o kali linux e o metasploitable 2.
+No site www.kali.org](https://www.kali.org/get-kali/#kali-platforms) irei baixar uma maquina virtual já configurada para o virtualbox, após baixar e instalar o kali linux, tambem fiz o download no metasploitable 2 no site https://sourceforge.net/projects/metasploitable/files/Metasploitable2. Com as 2 máquinas virtuais importadas para o virtualbox, precisei configurar a rede das máquinas para que elas podesem se comunicar. para isso
+acessei opção configuração do virtualbox, e fui até a aba rede, e no label "Conectado a" estava com a opção "NAT", mudei para "Placa de rede exclusiva de hospedeiro(host-only)". Após essa configuração nas duas máquinas, irei criar um snapshot como ensinado no curso, para restaurar a máquina de forma rápida, se necessário.
+
+
+
+**Evidências:** capturas de tela das configurações e máquinas em execução.
+
+### 5.2 Estudo de autenticação FTP
+
+Analisar o funcionamento da autenticação FTP e os riscos relacionados à utilização de senhas fracas.
+
+Registrar os resultados obtidos e identificar possíveis mecanismos de proteção.
+
+### 5.3 Análise de formulário web (DVWA)
+
+Examinar o comportamento do formulário de autenticação e os mecanismos utilizados para controlar tentativas inválidas.
+
+Avaliar a importância de controles como limitação de tentativas, monitoramento e autenticação multifator.
+
+### 5.4 Estudo de autenticação SMB
+
+Estudar o protocolo SMB, a identificação de usuários e os riscos relacionados ao password spraying.
+
+Analisar como políticas de senha e mecanismos de bloqueio podem reduzir esses riscos.
+
+## 6. MEDIDAS DE PREVENÇÃO
+
+Entre as principais medidas de proteção estão:
+
+- Utilização de senhas fortes e exclusivas.
+- Implementação de autenticação multifator.
+- Limitação de tentativas de autenticação.
+- Monitoramento de tentativas de acesso inválidas.
+- Implementação de políticas de bloqueio de contas.
+- Desativação de serviços desnecessários.
+- Atualização periódica dos sistemas.
+- Utilização de protocolos seguros de comunicação.
+
+## 7. RESULTADOS E DISCUSSÃO
+
+Apresentar os resultados observados durante os testes, incluindo capturas de tela, registros e análises.
+
+Relacionar as vulnerabilidades estudadas com as medidas de prevenção correspondentes.
+
+## 8. CONCLUSÃO
+
+O desenvolvimento deste projeto permite compreender a importância da segurança dos mecanismos de autenticação.
+
+A utilização de ambientes vulneráveis proporciona uma oportunidade de estudar falhas de segurança de maneira controlada, identificando riscos e conhecendo estratégias de prevenção.
+
+Conclui-se que a implementação de políticas de senhas, monitoramento, limitação de tentativas e autenticação multifator contribui significativamente para a proteção dos sistemas.
+
+## 9. REFERÊNCIAS
+
+- Documentação oficial do Kali Linux.
+- Documentação da ferramenta Medusa.
+- Documentação do Metasploitable 2.
+- Documentação do Damn Vulnerable Web Application (DVWA).
+- Documentação do Oracle VirtualBox.
