@@ -65,15 +65,14 @@ Após baixar e instalar o virtualbox, irei instalar e configurar o kali linux e 
 No site www.kali.org](https://www.kali.org/get-kali/#kali-platforms) irei baixar uma maquina virtual já configurada para o virtualbox, após baixar e instalar o kali linux, tambem fiz o download no metasploitable 2 no site https://sourceforge.net/projects/metasploitable/files/Metasploitable2. Com as 2 máquinas virtuais importadas para o virtualbox, precisei configurar a rede das máquinas para que elas podesem se comunicar. para isso
 acessei opção configuração do virtualbox, e fui até a aba rede, e no label "Conectado a" estava com a opção "NAT", mudei para "Placa de rede exclusiva de hospedeiro(host-only)". Após essa configuração nas duas máquinas, irei criar um snapshot como ensinado no curso, para restaurar a máquina de forma rápida, se necessário.
 
-
-
 **Evidências:** capturas de tela das configurações e máquinas em execução.
 
 ### 5.2 Estudo de autenticação FTP
 
-Analisar o funcionamento da autenticação FTP e os riscos relacionados à utilização de senhas fracas.
+A primeira etapa será a enumeração para descobrir quais serviços estão disponíveis no sistema alvo. Para isso irei utilizar a ferramenta nmap, o comando nmap -sV -p 21,22,80,445,139 192.168.56.103 ira scanear as portas
+21,22,80,445,139 que são muito comuns em ftp seguido do endereço ip do meu alvo, e o parâmetro -sV vai mostrar a versão de cada serviço que está rodando em cada porta. Após rodar o comando, o mesmo retornou as seguintes
+portas abertas no metasploitable2, 21,22,80,139,445.
 
-Registrar os resultados obtidos e identificar possíveis mecanismos de proteção.
 
 ### 5.3 Análise de formulário web (DVWA)
 
