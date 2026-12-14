@@ -71,14 +71,12 @@ acessei opção configuração do virtualbox, e fui até a aba rede, e no label 
 
 A primeira etapa será a enumeração para descobrir quais serviços estão disponíveis no sistema alvo. Para isso irei utilizar a ferramenta nmap, o comando nmap -sV -p 21,22,80,445,139 192.168.56.103 ira scanear as portas
 21,22,80,445,139 que são muito comuns em ftp seguido do endereço ip do meu alvo, e o parâmetro -sV vai mostrar a versão de cada serviço que está rodando em cada porta. Após rodar o comando, o mesmo retornou as seguintes
-portas abertas no metasploitable2, 21,22,80,139,445.
-
+portas abertas no metasploitable2, 21,22,80,139,445. Para simular um ataque bruter force no metasploitable2 irei criar 2 arquivos contendo nomes de usuários e senhas. Com o comando echo -e "user\nmsfadmin\nadmin\nroot"> users.txt criei um arquivo com uma lista de usuários, e com o comando echo -e "123456\npassword\nqwerty\nmsfadmin"> pass.txt criei um arquivo com uma lista de senhas. O próximo passo será usar o programa medusa, rodando
+o comando medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6 e ver se alguma combinação deu certo. Encontrando o usuário e senha correto irei validar tentando me conectar a máquina via ftp, e assim obtendo sucesso em invadir uma máquina virtual com usuário e senhas fracas.
 
 ### 5.3 Análise de formulário web (DVWA)
 
-Examinar o comportamento do formulário de autenticação e os mecanismos utilizados para controlar tentativas inválidas.
-
-Avaliar a importância de controles como limitação de tentativas, monitoramento e autenticação multifator.
+Os ataques de força bruta não funcionam somente com ftp, mas também com formulários de logins web, simulando múltiplas combinações de usuários e senhas. Para simular esse cenário irei utilizar Damn Vulnerable Web Application (DVWA), que ira rodar em um servidor utilizando o mesmo endereço ip 192.168.56.103.
 
 ### 5.4 Estudo de autenticação SMB
 
