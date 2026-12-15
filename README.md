@@ -84,10 +84,8 @@ comando echo -e "user\nmsfadmin\nadmin\nroot"> users.txt irei criar uma lista de
 Assim o medusa começa o ataque de força bruta. Logo após sua execução obtive um usuário e senha compatíveis para conseguir fazer login com sucesso no formulário dvwa.
 
 ### 5.4 Estudo de autenticação SMB
+Ataque em cadeia com enumeração SMB e Password Spraying em serviços SMB mal configurados pode ser uma porta de entrada crítica para vulnerabilidades. Para dar início ao ataque, preciso confirmar quem são os usuários do sistema. Irei utilizar o enum4linux para isso, que irar interagir com o protocolo SMB rodando o comando -a 192.168.56.103 | tee enum4_output.txt.  
 
-Estudar o protocolo SMB, a identificação de usuários e os riscos relacionados ao password spraying.
-
-Analisar como políticas de senha e mecanismos de bloqueio podem reduzir esses riscos.
 
 ## 6. MEDIDAS DE PREVENÇÃO
 
