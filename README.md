@@ -74,9 +74,14 @@ A primeira etapa será a enumeração para descobrir quais serviços estão disp
 portas abertas no metasploitable2, 21,22,80,139,445. Para simular um ataque bruter force no metasploitable2 irei criar 2 arquivos contendo nomes de usuários e senhas. Com o comando echo -e "user\nmsfadmin\nadmin\nroot"> users.txt criei um arquivo com uma lista de usuários, e com o comando echo -e "123456\npassword\nqwerty\nmsfadmin"> pass.txt criei um arquivo com uma lista de senhas. O próximo passo será usar o programa medusa, rodando
 o comando medusa -h 192.168.56.102 -U users.txt -P pass.txt -M ftp -t 6 e ver se alguma combinação deu certo. Encontrando o usuário e senha correto irei validar tentando me conectar a máquina via ftp, e assim obtendo sucesso em invadir uma máquina virtual com usuário e senhas fracas.
 
-### 5.3 Análise de formulário web (DVWA)
+### 5.3 Estudo de formulário web (DVWA)
 
-Os ataques de força bruta não funcionam somente com ftp, mas também com formulários de logins web, simulando múltiplas combinações de usuários e senhas. Para simular esse cenário irei utilizar Damn Vulnerable Web Application (DVWA), que ira rodar em um servidor utilizando o mesmo endereço ip 192.168.56.103.
+Os ataques de força bruta não funcionam somente com ftp, mas também com formulários de logins web, simulando múltiplas combinações de usuários e senhas. Para simular esse cenário irei utilizar Damn Vulnerable Web Application (DVWA), que ira rodar em um servidor utilizando o mesmo endereço ip 192.168.56.103. Para acessar o formulário de login irei colocar o endereço 192.168.56.103/dvwa/login.php, após abrir a página, irei abrir o console do navegador com botão f12. Acessando a aba network poderei ver tudo que navegador está enviando e recebendo durante a interação, fazendo uma tentativa de login que falhou, a aba network me retorna essa tentativa e acessando a opção request posso ver o username e password usados nessa tentativa. Para fazer o ataque de força bruta precisei fornecer duas listas para medusa, como feito anteriormente no ataque ftp, com o 
+comando echo -e "user\nmsfadmin\nadmin\nroot"> users.txt irei criar uma lista de usuários, e umas lista de senhas com comando echo -e "123456\npassword\nqwerty\nmsfadmin"> pass.txt. Após a criação das listas, rodei o comando medusa -h 192.168.56.103 -U users.txt -P pass.txt -M http \
+-m page:'/dvwa/login.php' \
+-m FORM:'username=^USER^&password=^PASS^&Login=Login' \         
+-m 'FAIL=Login failed' -t 6 
+Assim o medusa começa o ataque de força bruta. Logo após sua execução obtive um usuário e senha compatíveis para conseguir fazer login com sucesso no formulário dvwa.
 
 ### 5.4 Estudo de autenticação SMB
 
