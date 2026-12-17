@@ -84,8 +84,8 @@ comando echo -e "user\nmsfadmin\nadmin\nroot"> users.txt irei criar uma lista de
 Assim o medusa começa o ataque de força bruta. Logo após sua execução obtive um usuário e senha compatíveis para conseguir fazer login com sucesso no formulário dvwa.
 
 ### 5.4 Estudo de autenticação SMB
-Ataque em cadeia com enumeração SMB e Password Spraying em serviços SMB mal configurados pode ser uma porta de entrada crítica para vulnerabilidades. Para dar início ao ataque, preciso confirmar quem são os usuários do sistema. Irei utilizar o enum4linux para isso, que irar interagir com o protocolo SMB rodando o comando -a 192.168.56.103 | tee enum4_output.txt.  
-
+Ataque em cadeia com enumeração SMB e Password Spraying em serviços SMB mal configurados pode ser uma porta de entrada crítica para vulnerabilidades. Para dar início ao ataque, preciso confirmar quem são os usuários do sistema. Irei utilizar o enum4linux para isso, que irar interagir com o protocolo SMB rodando o comando -a 192.168.56.103 | tee enum4_output.txt, criando um arquivo com diversas informações. Agora ire rodar outro comando para ter acesso ao arquivo criando, o comando é  less enum4_output.txt, assim tendo acesso a uma lista de usuários que será os alvos desse ataque. A próxima etapa será criar uma world list com nomes de usuários obtidos, e outra world list com possíveis senhas. Então aplicando o comando echo -e "user\nmsfadmin\nservice">smb_ users.txt crio minha world list de usuários, e com o comando echo -e "password\n123456\nWelcome123\nmsfadmin"> senhas_spray.txt a minha world list de senhas. O próximo passo é iniciar o ataque com o comando medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50,
+que após as tentativas me retornará com a combinação válida se existir. Com a combinação de usuário e senha obtido, ire tentar realizar o login no sistema com o comando smbclient -L //192.168.56.103 -U msfadmin, após rodar o comando ele ira pedir a senha, assim efetuando o login com sucesso.
 
 ## 6. MEDIDAS DE PREVENÇÃO
 
@@ -100,11 +100,9 @@ Entre as principais medidas de proteção estão:
 - Atualização periódica dos sistemas.
 - Utilização de protocolos seguros de comunicação.
 
-## 7. RESULTADOS E DISCUSSÃO
+## 7. RESULTADOS
+Após realizar essas atividades proposta pelo curso, pude comprovar como um sistema pode estar muito vulnerável a diversos tipos de ataques, não precisando de conhecimentos tão complexos para conseguir invadir um sistema mal configurado, e causar enormes prejuízos. Além de aprender como evitar e dificultar ataques ao meu sistema.
 
-Apresentar os resultados observados durante os testes, incluindo capturas de tela, registros e análises.
-
-Relacionar as vulnerabilidades estudadas com as medidas de prevenção correspondentes.
 
 ## 8. CONCLUSÃO
 
@@ -121,3 +119,4 @@ Conclui-se que a implementação de políticas de senhas, monitoramento, limita�
 - Documentação do Metasploitable 2.
 - Documentação do Damn Vulnerable Web Application (DVWA).
 - Documentação do Oracle VirtualBox.
+- curso CiberSegurança Santander.
